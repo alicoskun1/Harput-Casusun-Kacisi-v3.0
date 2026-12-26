@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Harput: Casusun Kaçışı</title>
+<meta name="claude:search" content="Tarayıcıda oynanan üç boyutlu gizlilik ve bulmaca oyunu. Oyuncu, 1234 yılında kuşatma altındaki Harput Kalesi'nden şafak sökmeden üç anahtarı bulup kaçmaya çalışır; duvarların süt harcını parlatan özel ışık gizli yolları gösterir. Gece, meşale ve ay ışığı görünümlü, üçüncü şahıs kaçış oyunu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="tuval"></canvas>
+<div id="hud">
+  <div id="gorev"><b id="gorevBolum"></b><span id="gorevMetin"></span></div>
+  <div id="sure"><svg viewBox="0 0 220 64" aria-hidden="true"><path id="yay" d="M14 56 A110 78 0 0 1 206 56"/><path id="yayDolu" d="M14 56 A110 78 0 0 1 206 56" pathLength="100"/><g id="gunes"><circle r="8.5"/><path d="M0-14V-11M0 11V14M-14 0H-11M11 0H14M-9.9-9.9L-7.8-7.8M7.8 7.8L9.9 9.9M-9.9 9.9L-7.8 7.8M7.8-7.8L9.9-9.9"/></g></svg><strong id="sureYazi">8:00</strong><small>gün doğumuna</small></div>
+  <div id="envanter"></div>
+  <div id="yetenek">
+    <div id="sutKutu" class="kapali"><svg viewBox="0 0 64 64"><circle class="iz" cx="32" cy="32" r="28"/><circle class="dol" cx="32" cy="32" r="28" pathLength="100"/><path class="tas" d="M14 28H50C50 41 43 48 32 48S14 41 14 28Z"/><path class="sutc" d="M17 28C22 24 26 31 32 27S43 25 47 28C47 32 41 34 32 34S17 32 17 28Z"/></svg><span><kbd>Q</kbd> Süt ışığı</span></div>
+    <div id="nefes"><svg viewBox="0 0 64 64"><circle class="iz" cx="32" cy="32" r="28"/><circle class="dol" cx="32" cy="32" r="28" pathLength="100"/><path class="kosan" transform="translate(6.5 8) scale(.8)" d="M37 13.500a4 4 0 1 1 .1 0M24 27L33 22L38 28L45 30M33 22L29 34L38 41L36 51M29 34L25 43L16 44"/></svg><span><kbd>Shift</kbd> Koş</span></div>
+    <div id="mancinik" class="gizli"><svg viewBox="0 0 64 64"><circle class="iz" cx="32" cy="32" r="28"/><circle class="dol" cx="32" cy="32" r="28" pathLength="100"/><circle class="gul" cx="38" cy="26" r="8"/><path class="kuy" d="M30 33L16 48M27 29L14 38M36 37L27 49"/></svg><span>Sonraki gülle</span></div>
+    <div id="goz"><svg viewBox="0 0 64 40"><path d="M4 20C14 6 24 3 32 3S50 6 60 20C50 34 40 37 32 37S14 34 4 20Z"/><circle cx="32" cy="20" r="9"/><path class="cizik" d="M10 36L54 4"/></svg><span id="gozYazi">Görünürsün</span></div>
+  </div>
+  <div id="hedef"><i></i><span></span></div>
+  <div id="ipucu"><kbd>E</kbd><span></span></div>
+  <div id="zincirHalka" aria-hidden="true"><svg viewBox="-120 -120 240 240"><defs><radialGradient id="zhZemin"><stop offset="0" stop-color="#0a0d15" stop-opacity=".92"/><stop offset=".78" stop-color="#070910" stop-opacity=".82"/><stop offset="1" stop-color="#070910" stop-opacity="0"/></radialGradient><linearGradient id="zhKor" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c2401a"/><stop offset=".6" stop-color="#ff8a3c"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient><linearGradient id="zhDemir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d8a86"/><stop offset=".5" stop-color="#4a4845"/><stop offset="1" stop-color="#23211f"/></linearGradient></defs>
+    <circle r="112" fill="url(#zhZemin)"/><g class="zincirler"></g><circle class="yol" r="66"/><circle class="dolum" r="66" pathLength="100"/><circle class="uc" r="7" cy="-66"/><circle class="vurus" r="66"/>
+    <g class="tusE"><path d="M-30-34H30L36-28V28L30 34H-30L-36 28V-28Z" fill="url(#zhDemir)" stroke="#15120f" stroke-width="2.5"/><path d="M-27-29H27V27H-27Z" fill="#17130f" opacity=".55"/><g fill="#b9b2a6"><circle cx="-29" cy="-28" r="2.3"/><circle cx="29" cy="-28" r="2.3"/><circle cx="-29" cy="28" r="2.3"/><circle cx="29" cy="28" r="2.3"/></g><text y="17" text-anchor="middle">E</text></g></svg><span>Art arda bas</span></div>
+  <div id="bildirim"></div>
+</div>
+<div id="serit1" class="serit"></div><div id="serit2" class="serit"></div><div id="atla"><kbd>Enter</kbd> atla</div>
+<div id="konusma"><b></b><p></p><small><kbd>E</kbd> devam</small></div>
+<div id="kart"><small></small><h2></h2></div>
+<div id="defterKart"><small>Harput Defteri</small><b></b><p></p></div>
+<div id="jenerik"><div class="parsomen"><div class="akis">
+  <h2>HARPUT: CASUSUN KAÇIŞI</h2>
+  <section><h3>KALENİN KÂTİBİ</h3><h4>Senaryo</h4><p>Yusuf Burak Meydan</p></section>
+  <section><h3>SARAYIN SAZENDESİ</h3><h4>Müzik ve Ses</h4><p>Ali Coşkun</p></section>
+  <section><h3>GÖLGELERİ OYNATAN USTA</h3><h4>Animasyon</h4><p>Ali Coşkun</p></section>
+  <section><h3>KALENİN NAKKAŞI</h3><h4>Görsel Tasarım</h4><p>Burak Azık</p></section>
+  <section><h3>KRİPTEKSİN USTALARI</h3><h4>Prompt Mühendisliği</h4><p>Yusuf Burak Meydan</p><p>Burak Azık</p></section>
+  <section><h3>GÖLGEDEKİ YARDIMCILAR</h3><h4>Yapay Zekâ Araçları</h4><p>Claude · ChatGPT · Antigravity</p><p>Copilot · Google Flow</p></section>
+  <p class="kapanis">Süt Kalesi'nin surlarından sevgilerle</p>
+</div></div><div id="jenerikGec"><kbd>Esc</kbd> geç</div></div>
+<div id="oyunAdi"><h1>Harput</h1><p>Casusun Kaçışı</p></div>
+
+<section class="panel" id="p_menu">
+  <div class="menuSol">
+    <h1>Harput</h1><h2>Casusun Kaçışı</h2>
+    <p>Yıl 1234. Kale kuşatma altında, sen zindandasın. Gün doğmadan üç anahtarı bul ve kapıdan çık.</p>
+    <nav><button class="ana" id="bBasla">Oyuna başla</button><button data-ac="nasil">Nasıl oynanır</button><button data-ac="defter">Harput Defteri</button><button data-ac="ayar">Ayarlar</button></nav>
+  </div>
+  <footer>Hikâye kurgudur; Selçuklu sultanı Alaeddin Keykubad’ın 1234’te Artuklu Harput’unu mancınıklarla kuşatmasından esinlenir. Kulaklıkla oynamanı öneririz.</footer>
+</section>
+<section class="panel kutu" id="p_nasil"><div><h2>Nasıl oynanır</h2>
+  <div class="tuslar"><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> yürü</p><p><kbd>Fare</kbd> kamerayı döndür</p><p><kbd>Shift</kbd> koş (nefes harcar, ses çıkarır)</p><p><kbd>C</kbd> eğil (aç/kapat; sessiz ve gizli)</p><p><kbd>Boşluk</kbd> atla</p><p><kbd>E</kbd> etkileşim</p><p><kbd>Q</kbd> süt ışığı</p><p><kbd>Esc</kbd> veya <kbd>P</kbd> duraklat</p></div>
+  <ul><li><b>Süt ışığı:</b> Efsaneye göre bu kalenin harcına süt katıldı. Işık harcı parlatır, gizli işaretleri ve nöbetçileri duvar ardından gösterir. Ama seni de biraz daha görünür kılar.</li><li><b>Karanlık duvar zayıftır:</b> Harcı parlamayan duvarı bir gülle yıkar.</li><li><b>Kuşatma senin müttefikin:</b> Gülle düşünce nöbetçiler birkaç saniye oraya bakar. O an geç.</li><li><b>Gölge ve çıra:</b> Gölgede eğilirsen görünmezsin. Çıraları üfleyip yeni gölge yaratabilirsin.</li><li><b>Kaybetme:</b> Yakalanırsan kontrol noktasına döner, 15 saniye kaybedersin. Güneş doğarsa kaçış biter.</li></ul><button class="ana" data-kapat>Tamam</button></div></section>
+<section class="panel kutu" id="p_defter"><div><h2>Harput Defteri</h2><div id="defterListe"></div><button class="ana" data-kapat>Kapat</button></div></section>
+<section class="panel kutu" id="p_ayar"><div><h2>Ayarlar</h2><div class="ayarlar">
+    <h3>Ses</h3>
+    <label><span>Ana ses</span><input type="range" data-ay="ana" min="0" max="100" step="5"><output></output></label>
+    <label><span>Müzik</span><input type="range" data-ay="muzik" min="0" max="100" step="5"><output></output></label>
+    <label><span>Efektler</span><input type="range" data-ay="efekt" min="0" max="100" step="5"><output></output></label>
+    <h3>Kontrol</h3>
+    <label><span>Fare hassasiyeti</span><input type="range" data-ay="fare" min="20" max="300" step="10"><output></output></label>
+    <label class="anahtarli"><span>Dikey bakışı ters çevir</span><input type="checkbox" data-ay="tersY"><output></output></label>
+    <h3>Görüntü</h3>
+    <div class="secmeli" role="group" aria-label="Grafik kalitesi"><span>Grafik kalitesi</span><p><button data-kalite="oto">Otomatik</button><button data-kalite="dusuk">Düşük</button><button data-kalite="orta">Orta</button><button data-kalite="yuksek">Yüksek</button></p></div>
+    <label><span>Parlaklık</span><input type="range" data-ay="parlaklik" min="60" max="150" step="5"><output></output></label>
+    <label><span>Ekran sarsıntısı</span><input type="range" data-ay="sarsinti" min="0" max="100" step="10"><output></output></label>
+  </div><div class="ayarAlt"><button class="ana" data-kapat>Tamam</button><button id="aSifirla">Varsayılana dön</button></div></div></section>
+<section class="panel kutu" id="p_dur"><div><h2>Duraklatıldı</h2><nav><button class="ana" id="bDevam">Devam et</button><button data-ac="nasil">Nasıl oynanır</button><button data-ac="ayar">Ayarlar</button><button id="bCik">Ana menü</button></nav></div></section>
+<section class="panel son" id="p_yakalandi"><div><h1>Yakalandın</h1><p id="yakMetin"></p><p id="yakCeza"></p><nav><button class="ana" id="bKontrol">Kontrol noktasından devam et</button><button class="cik">Ana menü</button></nav></div></section>
+<section class="panel son" id="p_sure"><div><h1>Gün doğdu</h1><p>Güneş surlara vurdu. Artık saklanacak gölge kalmadı.</p><nav><button class="ana" id="bBolum">Bölümün başından dene</button><button class="cik">Ana menü</button></nav></div></section>
+<section class="panel son" id="p_son"><div><h1>Son</h1><p id="sonMetin"></p><dl id="sonuc"></dl><nav><button class="ana" id="bTekrar">Tekrar Oyna</button><button class="cik">Ana menü</button></nav></div></section>
+
+<section class="modal" id="m_tablo"><div class="tablo"><canvas width="512" height="640"></canvas><aside><small id="tabloSira"></small><h2></h2><p></p><button class="ana" data-mkapat>Kapat <kbd>E</kbd></button></aside></div></section>
+<section class="modal" id="m_not"><div class="kagit"><p id="notMetin"></p><small id="notAlt"></small><button class="ana" data-mkapat>Kapat <kbd>E</kbd></button></div></section>
+<section class="modal" id="m_kripteks"><div class="krip"><p>“Her suretin ilk sesini sırasıyla al.”</p><div id="silindir"></div><div class="kripAlt"><span><kbd>←</kbd><kbd>→</kbd> halka seç</span><span><kbd>↑</kbd><kbd>↓</kbd> çevir</span><button class="ana" id="bCevir">Aç <kbd>Enter</kbd></button><button data-mkapat>Tablolara dön <kbd>Esc</kbd></button></div></div></section>
+<div id="kararti" class="koyu"><span id="yukleniyor">Taşlar örülüyor…</span></div>
+
+<script src="js/lib/three.bundle.js"></script>
+<script src="js/dokular.js"></script>
+<script src="js/modeller.js"></script>
+<script src="js/malzeme.js"></script>
+<script src="js/insa.js"></script>
+<script src="js/karakter.js"></script>
+<script src="js/ses.js"></script>
+<script src="js/arayuz.js"></script>
+<script src="js/ayarlar.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sahneler/disari.js"></script>
+<script src="js/sahneler/egitim.js"></script>
+<script src="js/sahneler/bolum1.js"></script>
+<script src="js/sahneler/bolum2.js"></script>
+<script src="js/sahneler/bolum3.js"></script>
+<script src="js/sahneler/koy.js"></script>
+<script src="js/sahneler/bitis.js"></script>
+<script src="js/menu-ates.js"></script>
+<script src="js/basla.js"></script>
+</body>
+</html>

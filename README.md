@@ -1,5 +1,7 @@
 # Harput: Casusun Kaçışı
 
+Site : https://sagsoldirsek.vercel.app/
+
 Tarayıcıda oynanan 3D kaçış oyunu. Kurulum ve üyelik gerekmez: `index.html` dosyasını Chrome'da aç.
 
 ## Yayınlama

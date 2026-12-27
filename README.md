@@ -2,7 +2,7 @@
 
 Site : https://sagsoldirsek.vercel.app/
 
-Emeği Geçenler : Burak Azık
+Emeği Geçenler : Burak Azık ,Yusuf Burak Meydan 
 
 Tarayıcıda oynanan 3D kaçış oyunu. Kurulum ve üyelik gerekmez: `index.html` dosyasını Chrome'da aç.
 

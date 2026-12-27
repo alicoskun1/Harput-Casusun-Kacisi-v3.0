@@ -2,7 +2,7 @@
 
 Site : https://sagsoldirsek.vercel.app/
 
-Emeği Geçenler : 
+Emeği Geçenler : Burak Azık
 
 Tarayıcıda oynanan 3D kaçış oyunu. Kurulum ve üyelik gerekmez: `index.html` dosyasını Chrome'da aç.
 

@@ -2,6 +2,8 @@
 
 Site : https://sagsoldirsek.vercel.app/
 
+Emeği Geçenler : 
+
 Tarayıcıda oynanan 3D kaçış oyunu. Kurulum ve üyelik gerekmez: `index.html` dosyasını Chrome'da aç.
 
 ## Yayınlama

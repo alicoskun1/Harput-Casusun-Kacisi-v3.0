@@ -35,3 +35,11 @@ W A S D yürü, fare bak, Shift koş, C eğil, Boşluk atla, E etkileşim, Q sü
 
 ## Kullanılanlar
 Three.js 0.160 (MIT), Almendra ve Alegreya Sans yazı tipleri (SIL OFL). İnsan gövdesi MakeHuman temel modelinden (CC0) türetildi; kıyafet, zırh ve Hayalet takımın v4 modelinden geliştirildi. Dokular, sesler ve müzik kodla üretildi. Oyun çalışırken yapay zekâya ya da internete bağlanmaz.
+
+## Geliştirici Ekip
+- **Ali Coşkun** — [@alicoskun1](https://github.com/alicoskun1)
+- **Burak Azık** — [@burakazik](https://github.com/burakazik)
+- **Yusuf Burak Meydan** — [@YBM-0](https://github.com/YBM-0)
+
+## Lisans
+Bu proje **Tüm Hakları Saklıdır (All Rights Reserved)** lisansı altındadır. Detaylar için [LICENSE](./LICENSE) dosyasına bakabilirsiniz.

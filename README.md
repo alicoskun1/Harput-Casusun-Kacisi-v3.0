@@ -42,4 +42,4 @@ Three.js 0.160 (MIT), Almendra ve Alegreya Sans yazı tipleri (SIL OFL). İnsan 
 - **Yusuf Burak Meydan** — [@YBM-0](https://github.com/YBM-0)
 
 ## Lisans
-Bu proje **Tüm Hakları Saklıdır (All Rights Reserved)** lisansı altındadır. Detaylar için [LICENSE](./LICENSE) dosyasına bakabilirsiniz.
+Bu proje **Tüm Hakları Saklıdır (All Rights Reserved)** lisansı altındadır. Detaylar için [LICENSE](./LICENSE.mc) dosyasına bakabilirsiniz.
